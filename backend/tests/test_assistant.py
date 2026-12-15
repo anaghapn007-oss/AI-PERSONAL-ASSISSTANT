@@ -105,10 +105,6 @@ class AssistantDatabaseAndToolsTest(unittest.TestCase):
         import importlib
         import config
 
-        project_root = BACKEND_DIR.parent
-        if str(project_root) not in sys.path:
-            sys.path.insert(0, str(project_root))
-
         old_vercel = os.environ.get("VERCEL")
         old_db = os.environ.get("DATABASE_PATH")
         try:
@@ -118,8 +114,8 @@ class AssistantDatabaseAndToolsTest(unittest.TestCase):
             self.assertEqual(db_path.name, "assistant.db")
             self.assertEqual(db_path.parent, Path(tempfile.gettempdir()))
 
-            api_mod = importlib.import_module("api.index")
-            self.assertTrue(hasattr(api_mod, "app"))
+            main_mod = importlib.import_module("main")
+            self.assertTrue(hasattr(main_mod, "app"))
         finally:
             if old_vercel is None:
                 os.environ.pop("VERCEL", None)
