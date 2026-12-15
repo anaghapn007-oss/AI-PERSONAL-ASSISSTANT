@@ -1,0 +1,10 @@
+backend/.venv/
+backend/assistant.db
+backend/__pycache__/
+backend/tests/__pycache__/
+docs/
+frontend/node_modules/
+.env
+.git/
+*.pyc
+__pycache__/

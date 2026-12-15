@@ -1,0 +1,15 @@
+[project]
+name = "ai-personal-assistant-ava"
+version = "1.0.0"
+description = "Ava — Hybrid Tool-Calling AI Personal Assistant with FastAPI, SQLite, Gemini API, and React"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.9.0",
+    "python-dotenv>=1.0.1",
+    "google-genai>=1.0.0",
+]
+
+[tool.vercel]
+entrypoint = "api.index:app"
